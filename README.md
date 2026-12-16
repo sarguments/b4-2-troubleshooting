@@ -1,6 +1,6 @@
 # B4-2 | 장애 진단 — OOM·CPU 과점유·교착상태
 
-격리된 Linux에서 `agent-leak-app`을 실행했다. 메모리와 CPU 실험에서는 앱이 종료됐지만, 교착 실험에서는 프로세스가 살아 있는데도 작업이 멈췄다. 세 경우를 어떻게 구분했는지 관제 기록과 앱 로그를 대조했다.
+격리된 Linux에서 `agent-leak-app`을 실행해 OOM(메모리 부족으로 인한 종료), CPU 과점유, 교착상태(스레드끼리 서로를 기다리며 멈춤)를 재현했다. 메모리와 CPU 실험에서는 앱이 종료됐지만, 교착 실험에서는 프로세스가 살아 있는데도 작업이 멈췄다. 세 경우를 어떻게 구분했는지 관제 기록과 앱 로그를 대조했다.
 
 아래 표에서 각 보고서로 바로 갈 수 있다. [재현 방법](#재현-방법)은 2026-12-16 Ubuntu 24.04.5 LTS(x86_64) 실험을 기준으로 적었다. 당시 수집한 [로그](evidence/)와 새로 실행한 결과는 별도로 보관한다.
 
@@ -8,18 +8,18 @@
 
 | 보고서 | 바꾼 변수 | Before | After |
 | --- | --- | --- | --- |
-| [OOM Crash](reports/oom-crash.md) | `MEMORY_LIMIT` | MemoryGuard 종료 기록. 256MB에서 32.7초, 128MB에서 17.3초 | 512MB에서는 힙이 525MB까지 늘었다가 정리됐다. 관찰 중 보호 종료 없음 |
-| [CPU Latency](reports/cpu-latency.md) | `CPU_MAX_OCCUPY` | 80%에서 앱 부하 50.55% 기록 직후 Watchdog SIGTERM, 36.5초 | 40%에서 앱 부하가 상한에 닿을 때마다 내려갔다. 관찰 중 보호 종료 없음 |
-| [Deadlock](reports/deadlock.md) | `MULTI_THREAD_ENABLE` | true에서 두 스레드가 서로의 락을 기다린 뒤 기록이 끝날 때까지 약 173초간 새 로그 없음 | false에서 작업 3개 완료, 이후에도 로그가 계속 쌓임 |
+| [OOM Crash](reports/oom-crash.md) | `MEMORY_LIMIT` | MemoryGuard(앱 안의 메모리 보호 기능) 종료 기록. 256MB에서 32.7초, 128MB에서 17.3초 | 512MB에서는 힙(앱이 데이터를 쌓는 메모리 영역)이 525MB까지 늘었다가 정리됐다. 관찰 중 보호 종료 없음 |
+| [CPU Latency](reports/cpu-latency.md) | `CPU_MAX_OCCUPY` | 80%에서 앱 부하 50.55% 기록 직후 Watchdog(앱 안의 감시 기능)의 SIGTERM(종료 요청 신호), 36.5초 | 40%에서 앱 부하가 상한에 닿을 때마다 내려갔다. 관찰 중 보호 종료 없음 |
+| [Deadlock](reports/deadlock.md) | `MULTI_THREAD_ENABLE` | true에서 두 스레드가 서로의 락(한 번에 한 스레드만 쓰도록 거는 잠금)을 기다린 뒤 기록이 끝날 때까지 약 173초간 새 로그 없음 | false에서 작업 3개 완료, 이후에도 로그가 계속 쌓임 |
 
 [스케줄링 추론](reports/scheduling.md)에서는 정상 실행 4건을 비교했다. 등록 순서는 A·B·C였지만 작업 로그는 매번 B → C → A 순으로 겹치지 않고 찍혔다. 우선순위 방식으로 설명할 수 있는 패턴이지만, 이 순서만으로 알고리즘을 확정할 수는 없다.
 
 ## 주요 파일과 폴더
 
 - [`reports/`](reports/): 장애 보고서 3건과 스케줄링 추론 보고서.
-- [`evidence/`](evidence/): 실행 ID별 원본 자료. 각 폴더에 실행 조건(`conditions.txt`), 시작·끝 시각, 종료 코드(`result.txt`), 런처·워커 PID(`pids.txt`)가 있다. 또 앱 화면 출력(`app.log.txt`), 앱 로그(`logs/agent_app.log`), 관제 로그(`logs/monitor.log`), `ps`·`top`·스레드 표본(`ps.log`·`top.log`·`threads.log`)이 있다. `explore/`는 설정별 동작을 처음 확인한 탐색 실행이다.
+- [`evidence/`](evidence/): 실행 ID별 원본 자료. 각 폴더에 실행 조건(`conditions.txt`), 시작·끝 시각, 종료 코드(`result.txt`), 런처(앱을 띄우는 부모 프로세스)·워커(실제 일을 하는 자식 프로세스) PID(`pids.txt`)가 있다. 또 앱 화면 출력(`app.log.txt`), 앱 로그(`logs/agent_app.log`), 관제 로그(`logs/monitor.log`), `ps`·`top`·스레드 표본(`ps.log`·`top.log`·`threads.log`)이 있다. `explore/`는 설정별 동작을 처음 확인한 탐색 실행이다.
 - [`bin/`](bin/): 실습에 쓴 스크립트. 앱이나 바이너리를 수정하지 않는다.
-  - `monitor.sh`: 표본 한 줄을 남긴다. 15034를 LISTEN 중인 워커 PID를 골라 워커 CPU·RSS·스레드 수와 시스템 CPU·MEM·DISK를 기록한다.
+  - `monitor.sh`: 표본 한 줄을 남긴다. 15034에서 연결을 기다리는(LISTEN) 워커 PID를 골라 워커 CPU·RSS(실제로 차지한 메모리)·스레드 수와 시스템 CPU·MEM·DISK를 기록한다.
   - `collect.sh`: 워커가 살아 있는 동안 `monitor.sh`, `ps`, `top`, `ps -L`을 차례로 실행한다. 각 묶음의 시작 시각과 `top` 화면 시각은 다를 수 있다.
   - `run.sh`: 환경변수 3개를 인자로 받아 한 번 실행하고 시작·종료 시각, 종료 코드, 실행기 경과 시간을 남긴다.
   - `batch.sh`: 보고서용 정식 실행 7건을 순서대로 돌린다. 교착 실행 중에는 `ps -ef`, `pstree`, `top -H`, `/proc/<pid>/status` 추가 캡처도 남긴다.
@@ -30,11 +30,11 @@
 
 | 항목 | 값 |
 | --- | --- |
-| 실습 머신 | macOS 호스트의 OrbStack 격리 머신. Mac 폴더 공유 끔, CPU 2개·메모리 4GiB 제한(cgroup) |
+| 실습 머신 | macOS 호스트의 OrbStack 격리 머신. Mac 폴더 공유 끔, CPU 2개·메모리 4GiB 제한(리눅스 자원 제한 기능인 cgroup) |
 | OS | Ubuntu 24.04.5 LTS, x86_64, procps-ng 4.0.4 |
 | 실행 계정 | 일반 사용자 `agent`(uid 1000, sudo 권한 없음) |
-| 앱 | ZIP 안의 `agent-leak-app-x86`. 버전 표기가 없어 SHA-256 `7e0a19cf…3bb3e40`으로 식별 |
-| 포트 노출 | 앱은 `0.0.0.0:15034`에 바인딩한다. 호스트 쪽 전달은 `127.0.0.1:15034`로만 열리게 OrbStack의 LAN 노출을 끄고 확인했다 |
+| 앱 | ZIP 안의 `agent-leak-app-x86`. 버전 표기가 없어 파일 지문인 SHA-256 `7e0a19cf…3bb3e40`으로 식별 |
+| 포트 노출 | 앱은 `0.0.0.0:15034`에 바인딩한다(모든 네트워크 주소에서 접속을 받는다). 호스트 쪽 전달은 `127.0.0.1:15034`로만 열리게 OrbStack의 LAN 노출을 끄고 확인했다 |
 | 디렉터리 | `AGENT_HOME=~/agent_home`, `upload_files/`·`api_keys/secret.key` 준비. 각 실행 폴더의 `logs/`를 `AGENT_LOG_DIR`로 사용 |
 
 `secret.key` 내용과 전체 환경변수는 증거에 남기지 않았다.
@@ -85,8 +85,8 @@ install -m 755 bin/run.sh bin/batch.sh ~/
 **시각 맞추기 → 대상 식별 → 생존과 진행 구분 → 로그 대조 → 원인 판정**
 
 1. **기준점.** 실행 ID, 시작 시각(시간대 포함), 설정값을 먼저 적는다(`run.sh`가 `conditions.txt`·`start.txt`로 남긴다).
-2. **PID.** 같은 이름의 프로세스가 둘 뜬다. 부모(런처, RSS 약 2MB)와 자식(워커, `nice=10`, 15034 LISTEN)이다. 메모리·CPU·스레드는 워커에서 봐야 한다. 이름으로만 고르면(`pgrep -f`) 런처를 잡을 수 있다.
-3. **분기.** PID가 사라졌으면 종료 직전 로그를 본다. 이번 실험에서 137은 MemoryGuard의 자가 종료 기록과, 143은 Watchdog의 SIGTERM 기록과 맞았다. 종료 코드만으로 누가 신호를 보냈는지는 알 수 없다. PID가 살아 있으면 로그 수정 시각과 스레드 CPU 시간(`TIME+`)이 변하는지 본다.
+2. **PID.** 같은 이름의 프로세스가 둘 뜬다. 부모(런처, RSS 약 2MB)와 자식(워커, `nice=10`은 실행 우선순위를 낮춘 값, 15034 LISTEN)이다. 메모리·CPU·스레드는 워커에서 봐야 한다. 이름으로만 고르면(`pgrep -f`) 런처를 잡을 수 있다.
+3. **분기.** PID가 사라졌으면 종료 직전 로그를 본다. 종료 코드 137은 9번 신호(SIGKILL, 강제 종료), 143은 15번 신호(SIGTERM)로 끝났다는 뜻이다(128+신호 번호). 이번 실험에서 137은 MemoryGuard의 자가 종료 기록과, 143은 Watchdog의 SIGTERM 기록과 맞았다. 종료 코드만으로 누가 신호를 보냈는지는 알 수 없다. PID가 살아 있으면 로그 수정 시각과 스레드 CPU 시간(`TIME+`)이 변하는지 본다.
 4. **판정 보류.** 관제 오류·권한 부족·짧은 표본은 빈 구간을 만든다. 누락을 사용량 0이나 종료로 바꾸지 않는다. `cpu-before-80`의 앱 부하는 50.55%까지 올랐지만, 워커 CPU의 1초 관제 표본은 최대 5.0%였다. [CPU 보고서](reports/cpu-latency.md)에서 본실험과 탐색 실행의 측정 시점과 간격을 구분했다.
 
 ### 어떤 도구로 무엇을 볼까
