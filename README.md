@@ -2,6 +2,8 @@
 
 제공 앱 `agent-leak-app`을 격리된 Linux에서 실행해 장애 3종을 재현했다. 관제 데이터와 로그로 원인을 추론하고, 설정 변경 전후를 비교해 GitHub Issue 형식 보고서로 남겼다.
 
+**시작점:** 보고서는 [`reports/`](reports/)의 [OOM](reports/oom-crash.md), [CPU](reports/cpu-latency.md), [교착](reports/deadlock.md) 순서로 읽는다. 직접 재현하려면 [재현 방법](#재현-방법)을 따른다.
+
 **검증 상태:** 2026-12-16 Ubuntu 24.04.5 LTS(x86_64)에서 장애 3종을 실측했다. 보고서 3건과 보너스 1건은 이때 모은 [`evidence/`](evidence/) 원본 로그를 근거로 작성했다.
 
 ## 결과 요약
