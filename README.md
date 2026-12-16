@@ -40,11 +40,29 @@
 
 ## 재현 방법
 
+격리된 Linux에서 root가 아닌 일반 사용자로 진행한다. `unzip`, `psmisc`(`pstree`), `util-linux`(`script`), `iproute2`(`ss`)가 필요하다. 아래는 저장소 루트에서 실행하는 기준이며, 파일 배치는 실측 때와 같다.
+
 ```bash
-# 위 실습 환경을 준비한 뒤 일반 사용자로 실행한다. bin/의 스크립트는 ~/agent_home/bin/에 둔다
-~/run.sh oom-before-256 256 40 false 120 2   # <실행ID> <MEMORY_LIMIT> <CPU_MAX_OCCUPY> <MULTI_THREAD_ENABLE> [최대초] [표본간격]
-cat ~/runs/oom-before-256/result.txt          # exit=137 elapsed=32.7
+# 1. 실행 조건 준비 (원문 4.1)
+mkdir -p ~/agent_home/{bin,upload_files,api_keys} ~/runs
+unzip -o attachments/agent-app-leak.zip agent-leak-app-x86 -d /tmp/b4-2   # arm64 머신이면 agent-leak-app-arm64
+install -m 755 /tmp/b4-2/agent-leak-app-x86 ~/agent_home/bin/agent-leak-app
+printf '%s' '<원문 4.1에 지정된 키 문자열>' > ~/agent_home/api_keys/secret.key
+chmod 600 ~/agent_home/api_keys/secret.key
+
+# 2. 스크립트 배치: 관제·수집은 ~/agent_home/bin/, 실행기는 홈에 둔다
+install -m 755 bin/monitor.sh bin/collect.sh ~/agent_home/bin/
+install -m 755 bin/run.sh bin/batch.sh ~/
+
+# 3. 한 번 실행: <실행ID> <MEMORY_LIMIT> <CPU_MAX_OCCUPY> <MULTI_THREAD_ENABLE> [최대초] [표본간격]
+~/run.sh oom-before-256 256 40 false 120 2
+cat ~/runs/oom-before-256/result.txt   # 실측 때 exit=137 elapsed=32.7
+
+# 보고서용 7건을 한 번에 돌리려면 (약 20분)
+~/batch.sh
 ```
+
+포트 15034가 외부 네트워크에 열리지 않는지 실행 전에 확인한다. 실측 때는 앱이 `0.0.0.0:15034`에 바인딩해도 호스트에서는 `127.0.0.1:15034`로만 열렸다.
 
 ## 설정이 시나리오를 고른다
 
@@ -52,7 +70,7 @@ cat ~/runs/oom-before-256/result.txt          # exit=137 elapsed=32.7
 
 | MEMORY_LIMIT | CPU_MAX_OCCUPY | MULTI_THREAD_ENABLE | 나타난 동작 |
 | --- | --- | --- | --- |
-| 128·256 (WARNING) | 40·80 | false | MemoryWorker 누수 → MemoryGuard 자가 종료 |
+| 128·256 (WARNING) | 40 (OK) | false | MemoryWorker 누수 → MemoryGuard 자가 종료 |
 | 512 (OK) | 80·100 (WARNING) | false | CpuWorker 부하 상승 → 50% 초과 시 Watchdog 종료 |
 | 512 (OK) | 40 (OK) | true (WARNING) | 두 워커 스레드 교착 |
 | 512 (OK) | 40 (OK) | false (OK) | `Healthy System Monitoring` — 스케줄러 작업, 메모리 정리(cleanup), CPU cooldown 반복 |
