@@ -5,7 +5,7 @@
 ## ADDED Requirements
 
 ### Requirement: 증거를 먼저 보존하는 진단 절차
-체크리스트는 격리된 Linux와 일반 계정, 원문의 기동 조건, 대상 식별, 관제 주기와 지표의 범위, 민감 정보 제거, 중단 조건을 반드시 제시해야 한다(MUST).
+README와 실행별 비교 문서는 격리된 Linux와 일반 계정, 원문의 기동 조건, 대상 식별, 관제 주기와 지표의 범위, 민감 정보 제거, 중단 조건을 함께 제시해야 한다(MUST).
 
 #### Scenario: 관제 자료의 PID와 실제 작업 PID가 다름
 - **WHEN** 런처와 워커가 분리되어 있거나 관제 로그가 시스템 지표만 담고 있다.
@@ -20,11 +20,11 @@
 
 #### Scenario: 메모리 보호 종료 검토
 - **WHEN** OOM Crash를 보고한다.
-- **THEN** 관제 MEM 상승, 대상 RSS 추이, 종료 전후와 MemoryGuard 근거, MEMORY_LIMIT 변경 전후 최소 두 실행의 생존 시간을 대조한다. 앱 보호 종료와 커널 OOM을 구분한다.
+- **THEN** 시스템 메모리와 워커 RSS 추이, 종료 직전과 직후의 로그, MemoryGuard 기록을 대조한다. MEMORY_LIMIT 변경 전후 최소 두 실행의 생존 시간을 비교하되 관찰을 중단한 경우 마지막으로 동작을 확인한 시각까지만 근거로 삼는다. 앱 보호 종료와 커널 OOM을 구분한다.
 
 #### Scenario: CPU 보호 종료 검토
 - **WHEN** CPU Latency를 보고한다.
-- **THEN** 시스템과 대상의 CPU 표본, 급등 구간, Watchdog 및 SIGTERM 증거, CPU_MAX_OCCUPY 변경 전후의 종료 여부 및 생존 시간을 구분한다.
+- **THEN** 시스템과 워커의 CPU 표본을 앱 부하와 구분하고 급등 구간과 Watchdog·SIGTERM 기록을 제시한다. CPU_MAX_OCCUPY 변경 전후의 종료 여부와 생존 시간을 비교한다. 시간 제한으로 끝난 경우 실행기의 종료 처리 시간을 앱 생존 시간에 포함하지 않는다.
 
 #### Scenario: 생존 중 진행 중단 검토
 - **WHEN** Deadlock을 보고한다.
