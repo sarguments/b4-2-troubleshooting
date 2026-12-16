@@ -17,6 +17,7 @@
 ## 주요 파일과 폴더
 
 - [`reports/`](reports/): 장애 보고서 3건과 스케줄링 추론 보고서.
+- [`.github/ISSUE_TEMPLATE/incident-report.md`](.github/ISSUE_TEMPLATE/incident-report.md): 원문 제출물 2번인 이슈 리포트 마크다운 템플릿. 보고서 3건은 이 템플릿의 4개 절(현상, 증거, 원인, 조치·검증)을 따른다. 이 저장소에서 새 이슈를 열면 같은 양식이 채워진다.
 - [`evidence/`](evidence/): 실행 ID별 원본 자료. 각 폴더에 실행 조건(`conditions.txt`), 시작·끝 시각, 종료 코드(`result.txt`), 런처(앱을 띄우는 부모 프로세스)·워커(실제 일을 하는 자식 프로세스) PID(`pids.txt`)가 있다. 또 앱 화면 출력(`app.log.txt`), 앱 로그(`logs/agent_app.log`), 관제 로그(`logs/monitor.log`), `ps`·`top`·스레드 표본(`ps.log`·`top.log`·`threads.log`)이 있다. `explore/`는 설정별 동작을 처음 확인한 탐색 실행이다.
 - [`bin/`](bin/): 실습에 쓴 스크립트. 앱이나 바이너리를 수정하지 않는다.
   - `monitor.sh`: 표본 한 줄을 남긴다. 15034에서 연결을 기다리는(LISTEN) 워커 PID를 골라 워커 CPU·RSS(실제로 차지한 메모리)·스레드 수와 시스템 CPU·MEM·DISK를 기록한다.
@@ -103,8 +104,29 @@ install -m 755 bin/run.sh bin/batch.sh ~/
 - **대상:** `ss -H -ltnp "sport = :15034"`에서 포트를 쥔 PID(워커)를 고른다. 포트를 찾지 못하면 `pgrep -n -x agent-leak-app`(가장 최근 프로세스)으로 대신한다.
 - **CPU:** 1초(`MONITOR_SAMPLE_SECONDS`) 동안 `/proc/stat`의 `cpu` 행이 얼마나 변했는지로 `SYS_CPU`를 구한다(iowait는 유휴에 포함). 실습 머신에 설정한 CPU 2개 제한을 분모로 쓰지 않는다. `PROC_CPU`는 같은 구간 `/proc/<pid>/stat`의 `utime+stime` 변화로 구한다(1코어=100%).
 - **메모리:** 시스템은 `/proc/meminfo`의 `100 × (MemTotal − MemAvailable) / MemTotal`, 워커는 `/proc/<pid>/status`의 `VmRSS`다. 이 머신의 MemTotal은 VM 전체(16,064MiB)라 시스템 MEM 비율은 워커 메모리 변화를 잘 보여 주지 못한다. 그래서 워커 RSS를 같이 남긴다.
+- **실행:** 한 번 실행하면 표본 한 줄을 남기고 끝난다. 반복 수집은 `collect.sh`가 워커가 살아 있는 동안 `monitor.sh` → `ps` → `top` → `ps -L`을 한 묶음으로 돌리고, `run.sh`의 표본 간격(예: 2초)만큼 쉰 뒤 다시 돈다.
+
+  ```bash
+  # 앱이 떠 있는 상태에서 한 줄 추가. 대상 포트·이름·CPU 측정 구간은 환경변수로 바꾼다
+  mkdir -p ~/runs/manual/logs
+  AGENT_LOG_DIR=~/runs/manual/logs AGENT_PORT=15034 MONITOR_PROCESS=agent-leak-app \
+    MONITOR_SAMPLE_SECONDS=1 ~/agent_home/bin/monitor.sh
+  tail -n 1 ~/runs/manual/logs/monitor.log
+  # 출력 예(oom-before-256 실측): [2026-12-16 14:39:12] PID:3825 STATE:S PROC_CPU:0.0% RSS:43MB THREADS:1 SYS_CPU:0.3% SYS_MEM:4.1% DISK_USED:1%
+  ```
+
+  `STATE`는 프로세스 상태(`S` 잠듦, `R` 실행 중), `PROC_CPU`는 워커의 CPU(1코어=100%), `RSS`는 워커 메모리, `THREADS`는 스레드 수, `SYS_*`·`DISK_USED`는 시스템 전체 값이다.
 - **기록:** `$AGENT_LOG_DIR/monitor.log`에 `[시각] PID:<워커> STATE:<상태> PROC_CPU:<%> RSS:<MB> THREADS:<수> SYS_CPU:<%> SYS_MEM:<%> DISK_USED:<%>` 한 줄씩 쓴다. 오류는 표준 오류로 보낸다.
 - **개선 후보:** 워커 RSS 증가율 경보, 앱 마지막 로그 시각과 스레드 CPU 시간의 동시 정체 감지(교착), 앱 지표와 OS 지표의 차이 기록.
+- **표본 간격 늘리기 계획:** 평소에는 지금처럼 2~3초 간격으로 모으고, 이상 징후가 보이면 그 구간만 촘촘하게 모은다.
+
+  | 징후 | 바꿀 간격 | 이유 |
+  | --- | --- | --- |
+  | 워커 RSS가 표본 3개 연속 증가 | 3초 → 0.5초, `ps`·`top` 묶음도 매번 | OOM 종료 직전 몇 초의 상승 곡선을 놓치지 않으려고 |
+  | 앱 부하 로그가 40%를 넘음 | `MONITOR_SAMPLE_SECONDS`를 1초 → 0.2초로 줄이고 `top -H`를 함께 | 이번처럼 1초 평균이 짧은 급등(앱 부하 50.55%)을 희석하지 않게 |
+  | 앱 로그가 평소 간격의 3배 넘게 끊김 | 즉시 `top -H`·`ps -L`·`/proc/<pid>/status`를 1초 간격으로 5회 | 교착이 시작된 시점과 스레드 상태를 재시작 전에 남기려고 |
+
+  간격을 줄이면 관제 자체의 CPU와 로그 크기가 늘어나므로, 징후가 사라지면 원래 간격으로 되돌린다. 이 계획은 아직 스크립트에 구현하지 않았다.
 
 ## 운영 판단
 
