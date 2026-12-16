@@ -1,0 +1,94 @@
+## 2026-12-16 14:51:26 캡처 1
+$ ps -ef | grep [a]gent-leak
+agent       9074    9068  0 14:50 ?        00:00:00 timeout -s TERM 180 script -qfec /home/agent/agent_home/bin/agent-leak-app /home/agent/runs/dl-before-true/app.out
+agent       9076    9074  0 14:50 ?        00:00:00 script -qfec /home/agent/agent_home/bin/agent-leak-app /home/agent/runs/dl-before-true/app.out
+agent       9077    9076  0 14:50 pts/1    00:00:00 /home/agent/agent_home/bin/agent-leak-app
+agent       9078    9077  0 14:50 pts/1    00:00:00 /home/agent/agent_home/bin/agent-leak-app
+$ pstree -p -t 9078
+agent-leak-app(9077)---agent-leak-app(9078)-+-{agent-leak-app}(9158)
+                                            `-{agent-leak-app}(9159)
+$ ps -L -p 9078 -o pid,lwp,stat,pcpu,time,wchan:20
+    PID     LWP STAT %CPU     TIME WCHAN
+   9078    9078 SNl+  0.1 00:00:00 futex_wait
+   9078    9158 SNl+  0.0 00:00:00 futex_wait
+   9078    9159 SNl+  0.0 00:00:00 futex_wait
+$ top -H -b -n 2 -d 5 -p 9078
+top - 14:51:26 up 23 min,  0 user,  load average: 0.06, 0.02, 0.00
+Threads:   3 total,   0 running,   3 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  16064.1 total,  15560.4 free,    634.9 used,     88.7 buff/cache     
+MiB Swap:  17088.1 total,  17088.1 free,      0.0 used.  15429.2 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   9078 agent     30  10  175780  18676  10188 S   0.0   0.1   0:00.04 agent-l+
+   9158 agent     30  10  175780  18676  10188 S   0.0   0.1   0:00.00 agent-l+
+   9159 agent     30  10  175780  18676  10188 S   0.0   0.1   0:00.00 agent-l+
+
+top - 14:51:31 up 23 min,  0 user,  load average: 0.06, 0.02, 0.00
+Threads:   3 total,   0 running,   3 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.1 us,  0.2 sy,  0.0 ni, 99.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  16064.1 total,  15572.1 free,    623.2 used,     88.8 buff/cache     
+MiB Swap:  17088.1 total,  17088.1 free,      0.0 used.  15440.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   9078 agent     30  10  175780  18676  10188 S   0.0   0.1   0:00.04 agent-l+
+   9158 agent     30  10  175780  18676  10188 S   0.0   0.1   0:00.00 agent-l+
+   9159 agent     30  10  175780  18676  10188 S   0.0   0.1   0:00.00 agent-l+
+$ grep -E "State|VmRSS|Threads|voluntary" /proc/9078/status
+State:	S (sleeping)
+VmRSS:	   18676 kB
+Threads:	3
+voluntary_ctxt_switches:	19
+nonvoluntary_ctxt_switches:	0
+$ stat -c "%y %s %n" logs/agent_app.log
+2026-12-16 14:50:55.516217479 +0900 1517 /home/agent/runs/dl-before-true/logs/agent_app.log
+$ tail -2 logs/agent_app.log
+2026-12-16 14:50:55,515 [INFO] [AgentWorker][Worker-Thread-1] WAITING for [Socket_Pool_B]... (Status: BLOCKED)
+2026-12-16 14:50:55,515 [INFO] [AgentWorker][Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)
+## 2026-12-16 14:52:21 캡처 2
+$ ps -ef | grep [a]gent-leak
+agent       9074    9068  0 14:50 ?        00:00:00 timeout -s TERM 180 script -qfec /home/agent/agent_home/bin/agent-leak-app /home/agent/runs/dl-before-true/app.out
+agent       9076    9074  0 14:50 ?        00:00:00 script -qfec /home/agent/agent_home/bin/agent-leak-app /home/agent/runs/dl-before-true/app.out
+agent       9077    9076  0 14:50 pts/1    00:00:00 /home/agent/agent_home/bin/agent-leak-app
+agent       9078    9077  0 14:50 pts/1    00:00:00 /home/agent/agent_home/bin/agent-leak-app
+$ pstree -p -t 9078
+agent-leak-app(9077)---agent-leak-app(9078)-+-{agent-leak-app}(9158)
+                                            `-{agent-leak-app}(9159)
+$ ps -L -p 9078 -o pid,lwp,stat,pcpu,time,wchan:20
+    PID     LWP STAT %CPU     TIME WCHAN
+   9078    9078 SNl+  0.0 00:00:00 futex_wait
+   9078    9158 SNl+  0.0 00:00:00 futex_wait
+   9078    9159 SNl+  0.0 00:00:00 futex_wait
+$ top -H -b -n 2 -d 5 -p 9078
+top - 14:52:21 up 24 min,  0 user,  load average: 0.02, 0.02, 0.00
+Threads:   3 total,   0 running,   3 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  1.6 us,  1.6 sy,  0.0 ni, 96.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  16064.1 total,  15523.7 free,    645.5 used,    140.8 buff/cache     
+MiB Swap:  17088.1 total,  17088.1 free,      0.0 used.  15418.6 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   9078 agent     30  10  175780  18668  10180 S   0.0   0.1   0:00.04 agent-l+
+   9158 agent     30  10  175780  18668  10180 S   0.0   0.1   0:00.00 agent-l+
+   9159 agent     30  10  175780  18668  10180 S   0.0   0.1   0:00.00 agent-l+
+
+top - 14:52:26 up 24 min,  0 user,  load average: 0.02, 0.02, 0.00
+Threads:   3 total,   0 running,   3 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.1 us,  0.1 sy,  0.0 ni, 99.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  16064.1 total,  15521.3 free,    647.9 used,    140.8 buff/cache     
+MiB Swap:  17088.1 total,  17088.1 free,      0.0 used.  15416.2 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   9078 agent     30  10  175780  18668  10180 S   0.0   0.1   0:00.04 agent-l+
+   9158 agent     30  10  175780  18668  10180 S   0.0   0.1   0:00.00 agent-l+
+   9159 agent     30  10  175780  18668  10180 S   0.0   0.1   0:00.00 agent-l+
+$ grep -E "State|VmRSS|Threads|voluntary" /proc/9078/status
+State:	S (sleeping)
+VmRSS:	   18668 kB
+Threads:	3
+voluntary_ctxt_switches:	19
+nonvoluntary_ctxt_switches:	0
+$ stat -c "%y %s %n" logs/agent_app.log
+2026-12-16 14:50:55.516217479 +0900 1517 /home/agent/runs/dl-before-true/logs/agent_app.log
+$ tail -2 logs/agent_app.log
+2026-12-16 14:50:55,515 [INFO] [AgentWorker][Worker-Thread-1] WAITING for [Socket_Pool_B]... (Status: BLOCKED)
+2026-12-16 14:50:55,515 [INFO] [AgentWorker][Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)

@@ -1,0 +1,225 @@
+## 2026-12-16 14:50:46
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:01  3.7  0.0  2188    1   0 agent-leak-app
+   9078    9077 SN+        00:01  3.1  0.1 18596    1  10 agent-leak-app
+## 2026-12-16 14:50:49
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:04  1.0  0.0  2188    1   0 agent-leak-app
+   9078    9077 SN+        00:04  0.8  0.1 18596    1  10 agent-leak-app
+## 2026-12-16 14:50:53
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:07  0.6  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:07  0.5  0.1 18660    3  10 agent-leak-app
+## 2026-12-16 14:50:56
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:11  0.4  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:11  0.3  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:50:59
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:14  0.3  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:14  0.2  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:02
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:17  0.2  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:17  0.2  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:06
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:20  0.2  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:20  0.1  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:09
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:24  0.2  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:23  0.1  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:12
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:27  0.1  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:27  0.1  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:15
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:30  0.1  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:30  0.1  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:19
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:33  0.1  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:33  0.1  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:22
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:37  0.1  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:36  0.1  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:25
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:40  0.1  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:40  0.0  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:28
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:43  0.1  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:43  0.0  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:32
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:46  0.1  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:46  0.0  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:35
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:49  0.1  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:49  0.0  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:38
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:53  0.0  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:53  0.0  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:41
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:56  0.0  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:56  0.0  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:45
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        00:59  0.0  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       00:59  0.0  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:48
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:02  0.0  0.0  2188    1   0 agent-leak-app
+   9078    9077 SNl+       01:02  0.0  0.1 18676    3  10 agent-leak-app
+## 2026-12-16 14:51:51
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:06  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:06  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:51:54
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:09  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:09  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:51:57
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:12  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:12  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:01
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:15  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:15  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:04
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:19  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:19  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:07
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:22  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:22  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:10
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:25  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:25  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:14
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:28  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:28  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:17
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:32  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:32  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:20
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:35  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:35  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:23
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:38  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:38  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:27
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:41  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:41  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:30
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:45  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:45  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:33
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:48  0.0  0.0  2080    1   0 agent-leak-app
+   9078    9077 SNl+       01:48  0.0  0.1 18668    3  10 agent-leak-app
+## 2026-12-16 14:52:36
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:51  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       01:51  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:52:40
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:54  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       01:54  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:52:43
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        01:58  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       01:57  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:52:46
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:01  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:01  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:52:49
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:04  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:04  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:52:53
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:07  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:07  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:52:56
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:10  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:10  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:52:59
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:14  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:14  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:02
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:17  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:17  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:06
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:20  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:20  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:09
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:23  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:23  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:12
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:27  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:27  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:15
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:30  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:30  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:18
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:33  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:33  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:22
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:36  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:36  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:25
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:40  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:40  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:28
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:43  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:43  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:31
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:46  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:46  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:35
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:49  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:49  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:38
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:53  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:53  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:41
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:56  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:56  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:44
+    PID    PPID STAT     ELAPSED %CPU %MEM   RSS NLWP  NI COMMAND
+   9077    9076 Ss+        02:59  0.0  0.0  2008    1   0 agent-leak-app
+   9078    9077 SNl+       02:59  0.0  0.1 18408    3  10 agent-leak-app
+## 2026-12-16 14:53:48 worker 9078 gone

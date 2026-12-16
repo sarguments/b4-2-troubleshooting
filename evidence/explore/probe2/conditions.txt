@@ -1,0 +1,1 @@
+run=probe2 MEMORY_LIMIT=512 CPU_MAX_OCCUPY=80 MULTI_THREAD_ENABLE=false max=300s sample=3s

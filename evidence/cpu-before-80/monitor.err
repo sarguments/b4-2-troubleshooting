@@ -1,0 +1,2 @@
+awk: cannot open "/proc/6432/stat" (No such file or directory)
+[ERROR] Process exited during sample: 6432

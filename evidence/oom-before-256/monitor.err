@@ -1,0 +1,2 @@
+awk: cannot open "/proc/3825/stat" (No such file or directory)
+[ERROR] Process exited during sample: 3825

@@ -1,0 +1,1 @@
+run=cpu-before-80 MEMORY_LIMIT=512 CPU_MAX_OCCUPY=80 MULTI_THREAD_ENABLE=false max=120s sample=1s

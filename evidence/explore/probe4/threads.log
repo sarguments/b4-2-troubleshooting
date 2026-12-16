@@ -1,0 +1,213 @@
+## 2026-12-16 14:33:26
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SN+   3.4 do_select            agent-leak-app
+## 2026-12-16 14:33:30
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  1.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.0 do_select            agent-leak-app
+## 2026-12-16 14:33:34
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.6 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.4 do_select            agent-leak-app
+   1417    1459 SNl+  0.4 do_select            agent-leak-app
+## 2026-12-16 14:33:38
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.4 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.5 do_select            agent-leak-app
+## 2026-12-16 14:33:43
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.3 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.3 do_select            agent-leak-app
+   1417    1459 SNl+  0.6 do_select            agent-leak-app
+## 2026-12-16 14:33:47
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.2 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.3 do_select            agent-leak-app
+   1417    1459 SNl+  0.9 do_select            agent-leak-app
+## 2026-12-16 14:33:51
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.2 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.8 do_select            agent-leak-app
+## 2026-12-16 14:33:55
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.1 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.8 do_select            agent-leak-app
+## 2026-12-16 14:34:00
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.1 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:34:04
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.1 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.6 do_select            agent-leak-app
+## 2026-12-16 14:34:08
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.1 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:34:12
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.1 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.6 do_select            agent-leak-app
+## 2026-12-16 14:34:17
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.1 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.6 do_select            agent-leak-app
+## 2026-12-16 14:34:21
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.1 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:34:25
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 RNl+  1.2 -                    agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:34:29
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:34:34
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.2 do_select            agent-leak-app
+   1417    1459 SNl+  0.8 do_select            agent-leak-app
+## 2026-12-16 14:34:38
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.8 do_select            agent-leak-app
+## 2026-12-16 14:34:42
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.8 do_select            agent-leak-app
+## 2026-12-16 14:34:46
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:34:51
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:34:55
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:34:59
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:03
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.6 do_select            agent-leak-app
+## 2026-12-16 14:35:08
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:12
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:16
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:20
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:25
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:29
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:33
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:37
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.1 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:42
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:46
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:50
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:54
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:35:58
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:36:03
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:36:07
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:36:11
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:36:15
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:36:20
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app
+## 2026-12-16 14:36:24
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1417    1417 SNl+  0.0 futex_wait           agent-leak-app
+   1417    1458 SNl+  1.0 do_select            agent-leak-app
+   1417    1459 SNl+  0.7 do_select            agent-leak-app

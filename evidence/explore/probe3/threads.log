@@ -1,0 +1,36 @@
+## 2026-12-16 14:32:45
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   3.3 do_select            agent-leak-app
+## 2026-12-16 14:32:47
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   1.3 do_select            agent-leak-app
+## 2026-12-16 14:32:49
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   1.0 do_select            agent-leak-app
+## 2026-12-16 14:32:52
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   0.7 do_select            agent-leak-app
+## 2026-12-16 14:32:54
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   0.7 do_select            agent-leak-app
+## 2026-12-16 14:32:56
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   0.7 do_select            agent-leak-app
+## 2026-12-16 14:32:58
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   0.8 do_select            agent-leak-app
+## 2026-12-16 14:33:00
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   0.7 do_select            agent-leak-app
+## 2026-12-16 14:33:03
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   0.8 do_select            agent-leak-app
+## 2026-12-16 14:33:05
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   0.9 do_select            agent-leak-app
+## 2026-12-16 14:33:07
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 RN+   1.0 -                    agent-leak-app
+## 2026-12-16 14:33:09
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   1022    1022 SN+   0.9 do_select            agent-leak-app

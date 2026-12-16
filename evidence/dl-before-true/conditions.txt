@@ -1,0 +1,1 @@
+run=dl-before-true MEMORY_LIMIT=512 CPU_MAX_OCCUPY=40 MULTI_THREAD_ENABLE=true max=180s sample=2s

@@ -1,0 +1,17 @@
+## 2026-12-16 14:39:44
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   4157    4157 SN+   2.6 do_select            agent-leak-app
+## 2026-12-16 14:39:47
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   4157    4157 SN+   0.8 do_select            agent-leak-app
+## 2026-12-16 14:39:50
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   4157    4157 SN+   0.6 do_select            agent-leak-app
+## 2026-12-16 14:39:54
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   4157    4157 SN+   0.5 do_select            agent-leak-app
+## 2026-12-16 14:39:57
+    PID     LWP STAT %CPU WCHAN                COMMAND
+   4157    4157 SN+   0.6 do_select            agent-leak-app
+## 2026-12-16 14:40:00
+    PID     LWP STAT %CPU WCHAN                COMMAND
