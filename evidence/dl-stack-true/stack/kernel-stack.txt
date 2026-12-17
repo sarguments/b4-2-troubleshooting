@@ -1,0 +1,15 @@
+== TID 764 Name:	agent-leak-app State:	S (sleeping) 
+wchan: futex_wait
+syscall: 202 0x7fa1ec000b70 0x189 0x0 0x0 0x0 0xffffffff 0x7ffe74539ca0 0x7fa1f5498b41
+-- kernel stack
+cat: /proc/764/task/764/stack: Permission denied
+== TID 843 Name:	agent-leak-app State:	S (sleeping) 
+wchan: futex_wait
+syscall: 202 0x3212c220 0x189 0x0 0x0 0x0 0xffffffff 0x7fa1f3da92f0 0x7fa1f5498b41
+-- kernel stack
+cat: /proc/764/task/843/stack: Permission denied
+== TID 844 Name:	agent-leak-app State:	S (sleeping) 
+wchan: futex_wait
+syscall: 202 0x32134ff0 0x189 0x0 0x0 0x0 0xffffffff 0x7fa1f35a82f0 0x7fa1f5498b41
+-- kernel stack
+cat: /proc/764/task/844/stack: Permission denied

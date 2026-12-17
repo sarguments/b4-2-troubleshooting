@@ -1,0 +1,10 @@
+# 2026-12-17 13:35:14.876 KST pid=764
+    PID     TID STAT WCHAN                        TIME COMMAND
+    764     764 SNl+ futex_wait               00:00:00 agent-leak-app
+    764     843 SNl+ futex_wait               00:00:00 agent-leak-app
+    764     844 SNl+ futex_wait               00:00:00 agent-leak-app
+# after gdb 2026-12-17 13:35:15.177 KST
+    PID     TID STAT WCHAN                        TIME COMMAND
+    764     764 SNl+ futex_wait               00:00:00 agent-leak-app
+    764     843 SNl+ futex_wait               00:00:00 agent-leak-app
+    764     844 SNl+ futex_wait               00:00:00 agent-leak-app

@@ -82,18 +82,40 @@ voluntary_ctxt_switches: 19  → voluntary_ctxt_switches: 19
 | 메인(AgentWorker) | — | 두 워커 스레드의 작업 완료 | Worker-Thread-1·2 | app.log.txt 39행 `Waiting for worker threads to complete transactions...` |
 
 - 대기 관계를 따라가면 **Thread-1 → (Socket_Pool_B) → Thread-2 → (Shared_Memory_A) → Thread-1**로 출발점에 돌아온다. 이 관계가 순환 대기다. 메인 스레드는 로그에서 두 워커의 작업 완료를 기다리는 상태이며, 세 스레드 모두 `futex_wait`에 있는 관찰과 맞아떨어진다.
-- 로그에는 스레드 이름만 있고 OS 스레드 ID(TID)는 없다. 따라서 9158·9159가 각각 Worker-Thread-1·2 중 어느 쪽인지는 확인하지 않았다. 바이너리 내부를 조사하는 방법도 쓰지 않았다.
+- 로그에는 스레드 이름만 있고 OS 스레드 ID(TID)는 없다. 그래서 이 실행의 9158·9159가 각각 어느 워커인지는 로그로 알 수 없다. 같은 조건으로 다시 실행해 스택에서 이름과 TID를 연결했다(아래 절).
 
-### 스레드별 스택 추적의 대체 근거와 한계
+### 스레드별 스택 확인 (2026-12-17 재실행)
 
-이번 실험에서는 스레드별 호출 스택(어느 함수에서 멈췄는지)을 캡처하지 않았다. 순환 대기는 위처럼 **앱 로그의 락 획득·대기 기록**에서 읽었고, 커널 쪽에서는 세 스레드가 모두 `futex_wait`에 머문 채 CPU 시간이 늘지 않는 것으로 같은 결론을 확인했다. 두 근거가 맞아떨어지지만, 어떤 스레드가 어떤 락을 쥐고 있는지 스택으로 직접 확인한 것은 아니다.
+같은 조건(`MEMORY_LIMIT=512`, `CPU_MAX_OCCUPY=40`, `MULTI_THREAD_ENABLE=true`)으로 `dl-stack-true`를 다시 실행했다. 워커 PID는 764다. 13:34:52.666에 `WAITING ... (Status: BLOCKED)` 두 줄이 찍힌 뒤 로그가 멈췄고, 관찰이 끝나는 13:37:45까지 새 줄은 없었다. 로그가 멈춰 있는 동안 VM의 root 계정으로 스택을 떴다. 원본은 [`evidence/dl-stack-true/stack/`](../evidence/dl-stack-true/stack/)에 있다.
 
-다시 재현하면 교착이 시작된 뒤 재시작 전에 다음을 함께 남긴다.
+```text
+[ py-spy dump --pid 764 (13:35:57), Python 쪽 스택의 맨 위 ]
+MainThread       _wait_for_tstate_lock ← join (threading.py:1096) ← trigger_deadlock (os_pbl.py:725)
+Worker-Thread-1  thread_1_logic (os_pbl.py:693)
+Worker-Thread-2  thread_2_logic (os_pbl.py:712)
+
+[ gdb -p 764 -batch -ex 'thread apply all bt' (13:35:14), 스레드별 대기 지점 ]
+Thread 0x7fa1f5691080 (LWP 764, MainThread)       PyThread_acquire_lock_timed → sem_wait → futex_word=0x7fa1ec000b70
+Thread 0x7fa1f3daa6c0 (LWP 843, Worker-Thread-1)  PyThread_acquire_lock_timed → sem_wait → futex_word=0x3212c220
+Thread 0x7fa1f35a96c0 (LWP 844, Worker-Thread-2)  PyThread_acquire_lock_timed → sem_wait → futex_word=0x32134ff0
+```
+
+- gdb와 py-spy는 스레드를 같은 주소로 보여 준다. `0x7fa1f3daa6c0`이 LWP 843이면서 Worker-Thread-1이고, `0x7fa1f35a96c0`이 LWP 844이면서 Worker-Thread-2다. 로그로는 알 수 없던 이름과 TID가 이렇게 이어진다.
+- 두 워커 모두 Python 락을 얻으려다 시간 제한 없이(`abstime=0x0`) 멈춰 있고, 기다리는 락 주소가 서로 다르다. 로그에 적힌 대로 Thread-1은 `Socket_Pool_B`, Thread-2는 `Shared_Memory_A`를 기다리는 중이다.
+- 메인 스레드는 Worker-Thread-1의 `join()`(스레드가 끝나기를 기다림)에 묶여 있다. 워커가 끝나지 않으니 메인도 넘어가지 못한다.
+- 커널 쪽에서도 세 스레드 모두 `wchan`이 `futex_wait`이고, `syscall`이 202번(x86_64의 `futex`)이다. 이 호출의 첫 인자가 gdb에 나온 `futex_word`와 같은 주소다.
+- gdb를 붙이기 전(13:35:14.876)과 뗀 뒤(13:35:15.177)의 `ps -L`에서 세 스레드의 상태와 누적 CPU 시간이 그대로였다.
+
+Python 락은 누가 쥐고 있는지 기록하지 않는다. 그래서 어느 스레드가 어느 락을 쥐었는지는 여전히 로그의 `LOCK ACQUIRED` 기록으로 판단했고, 스택으로 확인한 건 두 워커가 서로 다른 락을 기한 없이 기다린다는 데까지다. 커널 스택(`/proc/<pid>/task/<tid>/stack`)은 OrbStack 커널에서 root로도 읽기가 거부돼 `wchan`과 `syscall`로 대신했다.
+
+다시 캡처할 때는 교착이 시작된 뒤 재시작 전에 다음을 실행한다. gdb와 py-spy는 실습 머신에 따로 설치한다. Ubuntu 기본 설정(`ptrace_scope=1`)에서는 일반 계정이 직접 띄우지 않은 프로세스에 붙을 수 없으므로 root로 실행한다.
 
 ```bash
-pid=<워커 PID>
-for t in /proc/$pid/task/*; do echo "== ${t##*/}"; sudo cat "$t/stack"; done   # 스레드별 커널 스택(root 필요)
-gdb -p "$pid" -batch -ex 'thread apply all bt'                                   # 사용자 영역 스택(gdb 설치 필요)
+pid=<워커 PID>   # 실행 폴더 pids.txt의 worker
+sudo ps -L -o pid,tid,stat,wchan:24,time,comm -p "$pid"
+for t in /proc/$pid/task/*; do echo "== ${t##*/} $(sudo cat "$t/wchan") / $(sudo cat "$t/syscall")"; sudo cat "$t/stack"; done
+sudo gdb -p "$pid" -batch -ex 'info threads' -ex 'thread apply all bt'
+sudo py-spy dump --pid "$pid" --locals
 ```
 
 ### 교착상태 4대 조건 대조
@@ -103,14 +125,14 @@ gdb -p "$pid" -batch -ex 'thread apply all bt'                                  
 | 상호 배제 | 각 자원은 한 스레드만 쥘 수 있다(`LOCK ACQUIRED ... (Holding...)`, `Strict resource locking is enabled`). |
 | 점유 대기 | 각 스레드가 자기 락을 놓지 않은 채 다른 락을 요청했다(`Need resource ...` 다음 `WAITING ...`). |
 | 비선점 | 대기 중에 락을 빼앗기거나 시간 초과로 놓는 기록이 없고, 관찰 종료까지 상태가 변하지 않았다. |
-| 순환 대기 | Thread-1 → Thread-2 → Thread-1 (위 표). |
+| 순환 대기 | Thread-1 → Thread-2 → Thread-1 (위 표). 재실행 스택에서도 두 워커가 서로 다른 락에서 멈춰 있었다. |
 
 네 조건이 모두 성립하고, 관찰 구간에서 두 워커 스레드는 서로의 락을 기다린 채 진행하지 못했다. 교착상태(Deadlock)다. 식사하는 철학자 문제에서 두 철학자가 각자 왼쪽 포크를 들고 오른쪽 포크를 기다리는 상황과 같은 구조다.
 다른 가능성은 근거가 맞지 않아 제외했다.
 
 - 정상 유휴 상태: 같은 조건에서 `false`로 바꾸면 로그가 계속 쓰인다(4절).
 - 긴 I/O 대기: 대기 위치가 네트워크·디스크(`do_select` 등)가 아니라 `futex_wait`다.
-- 단순 락 경합: 한쪽이 락을 놓고 다른 쪽이 작업을 이어 갔다면 진행 로그가 다시 나와야 한다. 마지막 로그 뒤 약 173초 동안 새 기록은 없었다.
+- 단순 락 경합: 한쪽이 락을 놓고 다른 쪽이 작업을 이어 갔다면 진행 로그가 다시 나와야 한다. 마지막 로그 뒤 약 173초 동안 새 기록은 없었다. 재실행 스택에서 두 워커가 기다리던 락 주소도 서로 달랐다.
 
 ## 4. Workaround & Verification (조치 및 검증)
 

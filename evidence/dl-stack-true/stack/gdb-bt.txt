@@ -1,0 +1,96 @@
+# 2026-12-17 13:35:14.896 KST gdb -p 764
+[New LWP 844]
+[New LWP 843]
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007fa1f5498b41 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7fa1ec000b70) at ./nptl/futex-internal.c:57
+
+warning: 57	./nptl/futex-internal.c: No such file or directory
+  Id   Target Id                                        Frame 
+* 1    Thread 0x7fa1f5691080 (LWP 764) "agent-leak-app" 0x00007fa1f5498b41 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7fa1ec000b70) at ./nptl/futex-internal.c:57
+  2    Thread 0x7fa1f35a96c0 (LWP 844) "agent-leak-app" 0x00007fa1f5498b41 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x32134ff0) at ./nptl/futex-internal.c:57
+  3    Thread 0x7fa1f3daa6c0 (LWP 843) "agent-leak-app" 0x00007fa1f5498b41 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x3212c220) at ./nptl/futex-internal.c:57
+
+Thread 3 (Thread 0x7fa1f3daa6c0 (LWP 843) "agent-leak-app"):
+#0  0x00007fa1f5498b41 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x3212c220) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=<optimized out>, abstime=0x0, clockid=0, expected=0, futex_word=0x3212c220) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x3212c220, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=<optimized out>) at ./nptl/futex-internal.c:139
+#3  0x00007fa1f54a4cef in do_futex_wait (sem=sem@entry=0x3212c220, abstime=0x0, clockid=0) at ./nptl/sem_waitcommon.c:111
+#4  0x00007fa1f54a4d88 in __new_sem_wait_slow64 (sem=0x3212c220, abstime=0x0, clockid=0) at ./nptl/sem_waitcommon.c:183
+#5  0x00007fa1f5046cec in PyThread_acquire_lock_timed () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#6  0x00007fa1f50ad6f0 in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#7  0x00007fa1f50ad89e in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#8  0x00007fa1f4f51033 in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#9  0x00007fa1f4f08aec in _PyObject_MakeTpCall () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#10 0x00007fa1f4ea1a7e in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#11 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#12 0x00007fa1f4e9f776 in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#13 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#14 0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#15 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#16 0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#17 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#18 0x00007fa1f4f0b47c in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#19 0x00007fa1f50ae8dd in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#20 0x00007fa1f50406bb in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#21 0x00007fa1f549c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#22 0x00007fa1f5529b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 2 (Thread 0x7fa1f35a96c0 (LWP 844) "agent-leak-app"):
+#0  0x00007fa1f5498b41 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x32134ff0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=<optimized out>, abstime=0x0, clockid=0, expected=0, futex_word=0x32134ff0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x32134ff0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=<optimized out>) at ./nptl/futex-internal.c:139
+#3  0x00007fa1f54a4cef in do_futex_wait (sem=sem@entry=0x32134ff0, abstime=0x0, clockid=0) at ./nptl/sem_waitcommon.c:111
+#4  0x00007fa1f54a4d88 in __new_sem_wait_slow64 (sem=0x32134ff0, abstime=0x0, clockid=0) at ./nptl/sem_waitcommon.c:183
+#5  0x00007fa1f5046cec in PyThread_acquire_lock_timed () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#6  0x00007fa1f50ad6f0 in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#7  0x00007fa1f50ad89e in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#8  0x00007fa1f4f51033 in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#9  0x00007fa1f4f08aec in _PyObject_MakeTpCall () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#10 0x00007fa1f4ea1a7e in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#11 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#12 0x00007fa1f4e9f776 in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#13 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#14 0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#15 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#16 0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#17 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#18 0x00007fa1f4f0b47c in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#19 0x00007fa1f50ae8dd in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#20 0x00007fa1f50406bb in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#21 0x00007fa1f549c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#22 0x00007fa1f5529b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x7fa1f5691080 (LWP 764) "agent-leak-app"):
+#0  0x00007fa1f5498b41 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7fa1ec000b70) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=<optimized out>, abstime=0x0, clockid=0, expected=0, futex_word=0x7fa1ec000b70) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7fa1ec000b70, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=<optimized out>) at ./nptl/futex-internal.c:139
+#3  0x00007fa1f54a4cef in do_futex_wait (sem=sem@entry=0x7fa1ec000b70, abstime=0x0, clockid=0) at ./nptl/sem_waitcommon.c:111
+#4  0x00007fa1f54a4d88 in __new_sem_wait_slow64 (sem=0x7fa1ec000b70, abstime=0x0, clockid=0) at ./nptl/sem_waitcommon.c:183
+#5  0x00007fa1f5046cec in PyThread_acquire_lock_timed () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#6  0x00007fa1f50ad6f0 in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#7  0x00007fa1f50ad89e in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#8  0x00007fa1f4f14001 in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#9  0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#10 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#11 0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#12 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#13 0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#14 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#15 0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#16 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#17 0x00007fa1f4ea2efe in _PyEval_EvalFrameDefault () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#18 0x00007fa1f4feb4df in ?? () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#19 0x00007fa1f4fe650e in PyEval_EvalCode () from /tmp/_MEIdoxg5v/libpython3.10.so.1.0
+#20 0x00000000004048ca in ?? ()
+#21 0x00000000004055cb in ?? ()
+#22 0x00007fa1f542a1ca in __libc_start_call_main (main=main@entry=0x401ca0, argc=argc@entry=1, argv=argv@entry=0x7ffe7453cc88) at ../sysdeps/nptl/libc_start_call_main.h:58
+#23 0x00007fa1f542a28b in __libc_start_main_impl (main=0x401ca0, argc=1, argv=0x7ffe7453cc88, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffe7453cc78) at ../csu/libc-start.c:360
+#24 0x0000000000401cea in ?? ()
+[Inferior 1 (process 764) detached]

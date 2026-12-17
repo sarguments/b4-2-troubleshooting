@@ -6,13 +6,13 @@
 | --- | --- | --- | --- |
 | [메모리](../reports/oom-crash.md) | [128MB](../evidence/oom-before-128/), [256MB](../evidence/oom-before-256/) | [512MB](../evidence/oom-after-512/) | 워커 RSS가 늘어나는 동안 앱이 남긴 힙 크기와 종료·정리 메시지를 비교했다. |
 | [CPU](../reports/cpu-latency.md) | [80%](../evidence/cpu-before-80/) | [40%](../evidence/cpu-after-40/) | 앱 부하가 상한에 닿기 전 종료됐는지, 상한에 닿은 뒤 내려갔는지 확인했다. [100% 탐색 실행](../evidence/explore/probe3/top.log)은 별도 표본이다. |
-| [교착](../reports/deadlock.md) | [멀티스레드 사용](../evidence/dl-before-true/) | [사용 안 함](../evidence/dl-after-false/) | [두 차례의 스레드 기록](../evidence/dl-before-true/deadlock-evidence.txt)과 마지막 락 대기 로그를 맞춰 보고, 변경 후에는 작업 세 건의 완료 기록을 확인했다. |
+| [교착](../reports/deadlock.md) | [멀티스레드 사용](../evidence/dl-before-true/) | [사용 안 함](../evidence/dl-after-false/) | [두 차례의 스레드 기록](../evidence/dl-before-true/deadlock-evidence.txt)과 마지막 락 대기 로그를 맞춰 보고, [재실행에서 뜬 스레드 스택](../evidence/dl-stack-true/stack/)으로 대기 지점을 확인했다. 변경 후에는 작업 세 건의 완료 기록을 확인했다. |
 
 ## 결과를 읽을 때
 
 - 앱이 먼저 종료된 경우에는 종료 직전 `app.log.txt`와 마지막 관제 표본을 함께 본다. 표본 수집 중 워커가 사라지면 `monitor.err`에 오류가 남을 수 있다. 빠진 구간을 사용률 0%로 채우지 않는다.
 - 제한 시간이 끝나 실행기가 멈춘 경우에는 마지막으로 앱이 동작한 시각과 실행기 종료 시각을 구분한다. 메모리와 CPU 실험의 [관찰 제한과 수집 후 대기 시간](../README.md#전후-비교와-보고)은 변경 전후가 다르다. 표본 수나 최댓값만으로 개선 폭을 판단하지 않는다.
-- 교착은 종료 코드보다 작업이 진행됐는지가 중요하다. 같은 PID가 남아 있어도 로그와 스레드 CPU 시간이 함께 멈췄다면 어느 락을 기다렸는지 앱 로그에서 찾는다.
+- 교착은 종료 코드보다 작업이 진행됐는지가 중요하다. 같은 PID가 남아 있어도 로그와 스레드 CPU 시간이 함께 멈췄다면 어느 락을 기다렸는지 앱 로그에서 찾고, 재시작 전에 스레드 스택을 떠 둔다.
 
 ## 다시 실행할 때
 
